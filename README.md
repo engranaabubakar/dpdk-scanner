@@ -95,6 +95,23 @@ detaches. Options: `--iface`, `--threads N`, `--pps N`, `--randomize`,
 `--evasive`, `--xdp-mode auto|native|skb`, `--redis host:port`, `-o FILE`.
 Service banners (`--banners`) and `--gpu` are available in DPDK mode only.
 
+## Citation
+
+If you use this scanner in your work, please cite:
+
+```bibtex
+@article{abubakar2023portscanning,
+  author  = {Abu Bakar, Rana and Kijsirikul, Boonserm},
+  title   = {Enhancing Network Visibility and Security with Advanced Port Scanning Techniques},
+  journal = {Sensors},
+  year    = {2023},
+  volume  = {23},
+  number  = {17},
+  pages   = {7541},
+  doi     = {10.3390/s23177541}
+}
+```
+
 ## License
 
 `src/` and `tests/`: MIT. `ebpf/` is GPL-2.0 (required for the kernel XDP program).
