@@ -1,0 +1,4 @@
+option('gpu', type: 'boolean', value: false,
+       description: 'Build rcv_handle with the CUDA batch classifier (--gpu)')
+option('gpu_arch', type: 'string', value: 'sm_86',
+       description: 'nvcc -arch (sm_86 = NVIDIA A2, sm_80 = A100)')

@@ -1,0 +1,9 @@
+src/build/
+ebpf/*.o
+gpu/*.o
+gpu/*.a
+gpu/test_gpu
+results/
+*.pcap
+ebpf/test_xdp
+ebpf/xdp_scan

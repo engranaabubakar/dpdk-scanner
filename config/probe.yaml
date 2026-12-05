@@ -1,0 +1,52 @@
+# Scan configuration for the DPDK-based scanner.  Read by probe_gen and
+# rcv_handle with --config; command-line options override these values.  The
+# per-scan cookie key is not stored here: scripts/run_scan.sh draws a fresh one.
+#
+# Operators MUST set the address space and port range before a run.  Only scan
+# networks you are authorised to assess.
+
+scan:
+  # Target addresses: "A-B" (inclusive, dotted quad), "A/len" or a single "A".
+  addresses: "10.0.0.1-10.0.15.254"
+  # Target port range, inclusive.
+  ports: "1-1024"
+  # Probe the space in a keyed pseudo-random order (still no duplicates).
+  randomize: false
+  # Evasive scan: OS-like SYNs, random order and burst sizes.
+  evasive: false
+
+rate:
+  # Maximum probe rate in packets per second.  0 = line rate.
+  pps: 1000000
+  # Adaptive rate: follow the link's spare bandwidth, capped at pps.
+  adaptive: false
+  # Fraction of the link the scan may use when adaptive.
+  link_share: 0.9
+
+nic:
+  # Interface for the no-DPDK scanner (ebpf/xdp_scan); ignored in DPDK mode.
+  iface: "eth0"
+  # DPDK port mask (which bound port to use).
+  portmask: "0x1"
+  # RX queues (and RX worker lcores) on the receive handler.
+  queues: 1
+  # Scanner source address; replies must be routed back to it.
+  src_ip: "10.0.0.1"
+  # Destination MAC of the first-hop gateway/router for the probes.
+  dst_mac: "ff:ff:ff:ff:ff:ff"
+
+probes:
+  # Protocol-specific probes: complete the handshake, request
+  # (HTTP) or wait for (SSH/FTP/SMTP/...) a banner and classify the service.
+  banners: false
+
+gpu:
+  # Classify responses on the GPU (rcv_handle built with meson -Dgpu=true).
+  enabled: false
+
+output:
+  # Where rcv_handle writes "OPEN <ip>:<port>" / "SERVICE <ip>:<port> ..." lines.
+  results: "results/open_ports.txt"
+  # Redis "host:port" for results; empty = file only.
+  redis: ""
+  redis_prefix: "dpdkscan"
